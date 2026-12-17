@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Revision · Blackpool and The Fylde College</title>
+<meta name="description" content="Interactive exam revision resources for HE computing modules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="pill-banner"><span>EXAM REVISION</span></div>
+  <div class="intro">
+    <h1>Revise smarter</h1>
+    <p class="subtitle">Choose a revision area to get started.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-label="Revision areas">
+    <div class="tile-grid" id="tileGrid"></div>
+  </section>
+
+  <section class="tips">
+    <h2>Getting the most from revision</h2>
+    <div class="tip-grid">
+      <div class="tip"><h3>Little and often</h3><p>Twenty focused minutes a day beats one long session the night before.</p></div>
+      <div class="tip"><h3>Test yourself</h3><p>Recall the answer before you check it. Rereading notes feels productive but sticks less.</p></div>
+      <div class="tip"><h3>Plan answers</h3><p>Practise planning exam answers in five minutes: command word, marks, evidence, judgement.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Blackpool and The Fylde College · HE Computing · Exam revision resources</p>
+</footer>
+
+<script src="areas.js"></script>
+<script>
+  (function () {
+    const grid = document.getElementById("tileGrid");
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    AREAS.forEach((a) => {
+      const tile = document.createElement("a");
+      tile.className = "tile";
+      tile.href = a.href;
+      tile.innerHTML =
+        '<span class="bar" style="background:' + esc(a.colour) + '"></span>' +
+        '<span class="code">' + esc(a.code) + "</span>" +
+        '<span class="tile-title">' + esc(a.title) + "</span>" +
+        '<span class="tile-sub">' + esc(a.subtitle) + "</span>" +
+        '<span class="tile-meta">' + esc(a.type) + "</span>" +
+        '<span class="tile-foot"><span class="exam">' + esc(a.exam) + '</span><span class="open">Open &rarr;</span></span>';
+      grid.appendChild(tile);
+    });
+    const soon = document.createElement("div");
+    soon.className = "tile soon";
+    soon.innerHTML = '<span class="tile-title">More coming soon</span><span class="tile-sub">New revision areas will appear here as exams approach.</span>';
+    grid.appendChild(soon);
+  })();
+</script>
+</body>
+</html>

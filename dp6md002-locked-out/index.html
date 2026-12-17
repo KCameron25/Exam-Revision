@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked Out? Exam Revision Flashcards · DP6MD002</title>
+<meta name="description" content="Interactive revision flashcards for the DP6MD002 Cyber Ethics and Law exam case study: Locked Out?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="home-link" href="../">&larr; All revision areas</a>
+  <div class="pill-banner"><span>DP6MD002 · EXAM REVISION</span></div>
+  <div class="header-row">
+    <div>
+      <h1>Locked Out?</h1>
+      <p class="subtitle">Encryption, lawful access and the right to privacy</p>
+    </div>
+    <div class="exam-pill" aria-label="Exam date">Exam · Tue 12 Jan 2027</div>
+  </div>
+</header>
+
+<main>
+  <!-- Deck picker -->
+  <section class="decks" aria-label="Choose a deck">
+    <div class="deck-grid" id="deckGrid"></div>
+  </section>
+
+  <!-- Study area -->
+  <section class="study" aria-label="Flashcards">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span class="deck-label" id="deckLabel">All decks</span>
+        <span class="count" id="cardCount"></span>
+      </div>
+      <div class="toolbar-right">
+        <label class="toggle"><input type="checkbox" id="learningOnly"> Still learning only</label>
+        <button class="btn ghost" id="shuffleBtn" type="button">Shuffle</button>
+        <button class="btn ghost" id="resetBtn" type="button">Reset progress</button>
+      </div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="progress-text" id="progressText"></p>
+
+    <div class="card-stage">
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous card">&#8249;</button>
+
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard. Press space or enter to flip.">
+        <div class="card-inner" id="cardInner">
+          <div class="card-face card-front">
+            <span class="card-tag" id="frontTag"></span>
+            <div class="card-content" id="frontText"></div>
+            <span class="flip-hint">Tap or press space to flip</span>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-tag" id="backTag"></span>
+            <div class="card-content back-content" id="backText"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="nav-btn" id="nextBtn" type="button" aria-label="Next card">&#8250;</button>
+    </div>
+
+    <div class="rate" id="rateRow">
+      <button class="btn learning" id="learningBtn" type="button">Still learning <kbd>1</kbd></button>
+      <button class="btn known" id="knownBtn" type="button">Got it <kbd>2</kbd></button>
+    </div>
+
+    <div class="empty" id="emptyState" hidden>
+      <h2>Nothing left to learn here</h2>
+      <p>You've marked every card in this deck as "Got it". Untick "Still learning only" to go through them all again, or pick another deck.</p>
+    </div>
+
+    <p class="keys">Keyboard: <kbd>Space</kbd> flip · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move · <kbd>1</kbd> still learning · <kbd>2</kbd> got it · <kbd>S</kbd> shuffle</p>
+  </section>
+
+  <section class="tips">
+    <h2>How to revise with these cards</h2>
+    <div class="tip-grid">
+      <div class="tip"><h3>Recall, don't reread</h3><p>Say or write the answer <em>before</em> you flip. The exam is closed book.</p></div>
+      <div class="tip"><h3>Be honest</h3><p>If you weren't sure, mark it "Still learning". Come back to just those cards later.</p></div>
+      <div class="tip"><h3>Plan, then flip</h3><p>For the practice questions, plan in two minutes using the four steps, then compare.</p></div>
+      <div class="tip"><h3>Keep it current</h3><p>Follow Apple's tribunal challenge, the EU Chat Control debate and new court rulings.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>DP6MD002 Cyber Ethics and Law · Blackpool and The Fylde College · Your progress is saved in this browser only.</p>
+</footer>
+
+<script src="data/cards.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

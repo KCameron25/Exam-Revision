@@ -1,0 +1,221 @@
+/* Theme matches the DP6MD002 session decks: white page, gold gradient pills,
+   charcoal cards with gold borders, gold headings, coloured lens accents. */
+:root {
+  --gold: #ab8115;
+  --gold-dark: #7a5c0f;
+  --gold-gradient: radial-gradient(circle at 0 0, #bba72b 0%, #f3f4e3 33%, #cbaf00 66%, #6f511a 100%);
+  --gold-border: linear-gradient(135deg, #bba72b, #f3f4e3 33%, #cbaf00 66%, #6f511a);
+  --charcoal: #373737;
+  --charcoal-2: #2c2c2c;
+  --text: #1f1f1f;
+  --muted: #5d5d5d;
+  --accent: #ab8115;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Open Sans", Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .pill-banner, .exam-pill, .deck-name { font-family: "Montserrat", Arial, sans-serif; }
+
+/* ---------- Header ---------- */
+.site-header { padding: 18px 0 8px; }
+.home-link { display: block; width: max-content; margin: 0 0 12px 24px; font-weight: 700; color: var(--gold-dark); text-decoration: none; }
+.home-link:hover { text-decoration: underline; }
+.pill-banner {
+  display: inline-block;
+  background: var(--gold-gradient);
+  border: 4px solid var(--gold);
+  border-left: none;
+  border-radius: 0 60px 60px 0;
+  padding: 10px 48px 10px 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: clamp(14px, 2.2vw, 20px);
+  color: #000;
+}
+.header-row {
+  max-width: 1100px;
+  margin: 18px auto 0;
+  padding: 0 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+h1 { margin: 0; color: var(--gold); font-size: clamp(34px, 6vw, 56px); line-height: 1.1; }
+.subtitle { margin: 4px 0 0; font-weight: 700; font-size: clamp(16px, 2.4vw, 22px); }
+.exam-pill {
+  background: var(--gold-gradient);
+  border: 3px solid var(--gold);
+  border-radius: 40px;
+  padding: 8px 22px;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* ---------- Gold bordered charcoal box (shared) ---------- */
+.gold-box {
+  background: var(--charcoal);
+  border: 6px solid transparent;
+  background-image: linear-gradient(var(--charcoal), var(--charcoal)), var(--gold-border);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: var(--radius);
+}
+
+/* ---------- Decks ---------- */
+.decks { margin-top: 26px; }
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.deck-btn {
+  text-align: left;
+  cursor: pointer;
+  color: #fff;
+  padding: 14px 14px 12px;
+  font: inherit;
+  border: 5px solid transparent;
+  background-image: linear-gradient(var(--charcoal), var(--charcoal)), var(--gold-border);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 14px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.deck-btn:hover, .deck-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.18); outline: none; }
+.deck-btn .bar { display: block; height: 7px; border-radius: 6px; margin-bottom: 10px; }
+.deck-name { display: block; font-size: 16px; font-weight: 700; }
+.deck-meta { display: block; font-size: 12.5px; color: #d8d8d8; margin-top: 2px; }
+.deck-btn.active { box-shadow: 0 0 0 4px var(--gold-dark); }
+
+/* ---------- Toolbar ---------- */
+.study { margin-top: 28px; }
+.toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap;
+}
+.deck-label { font-family: "Montserrat", Arial, sans-serif; font-weight: 800; font-size: 26px; color: var(--gold); }
+.count { margin-left: 10px; color: var(--muted); font-weight: 600; }
+.toolbar-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.toggle { font-size: 14px; font-weight: 600; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--gold); }
+
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border-radius: 40px; padding: 9px 20px; border: 3px solid var(--gold);
+  background: #fff; color: var(--text);
+}
+.btn.ghost:hover { background: #fdf6e3; }
+.btn:focus-visible, .nav-btn:focus-visible, .card:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
+
+.progress { margin-top: 14px; height: 12px; border-radius: 10px; background: #eee; overflow: hidden; }
+.progress-bar { height: 100%; width: 0; background: var(--gold-gradient); transition: width .3s ease; }
+.progress-text { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Card ---------- */
+.card-stage {
+  display: grid; grid-template-columns: 56px 1fr 56px; gap: 12px;
+  align-items: center; margin-top: 18px;
+}
+.nav-btn {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 3px solid var(--gold); background: var(--gold-gradient);
+  font-size: 34px; line-height: 1; cursor: pointer; color: #000; padding: 0 0 4px;
+}
+.card { perspective: 1600px; cursor: pointer; min-height: 380px; border-radius: var(--radius); }
+.card-inner {
+  position: relative; width: 100%; min-height: 380px;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  transform-style: preserve-3d;
+}
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 44px 40px 40px;
+  color: #fff;
+  border: 8px solid transparent;
+  background-image: linear-gradient(var(--charcoal), var(--charcoal)), var(--gold-border);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: var(--radius);
+  overflow-y: auto;
+}
+.card-back { transform: rotateY(180deg); background-image: linear-gradient(var(--charcoal-2), var(--charcoal-2)), var(--gold-border); }
+.card-tag {
+  position: absolute; top: 16px; left: 22px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--accent);
+}
+.card-tag::before {
+  content: ""; display: inline-block; width: 28px; height: 6px; border-radius: 4px;
+  background: var(--accent); margin-right: 8px; vertical-align: middle;
+}
+.card-content { font-size: clamp(20px, 3vw, 30px); font-weight: 700; text-align: center; }
+.back-content { font-size: clamp(16px, 2.1vw, 21px); font-weight: 400; text-align: left; }
+.back-content strong { color: var(--accent); }
+.back-content ul, .back-content ol { margin: 6px 0; padding-left: 22px; }
+.back-content li { margin: 3px 0; }
+.flip-hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 13px; color: #bdbdbd; font-style: italic; }
+
+/* ---------- Rating ---------- */
+.rate { display: flex; justify-content: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+.btn.learning { border-color: #ff6b8b; }
+.btn.learning:hover { background: #ffe8ed; }
+.btn.known { border-color: #3ddc97; }
+.btn.known:hover { background: #e3f9ef; }
+kbd {
+  font-family: inherit; font-size: 12px; background: #f1f1f1; border: 1px solid #ccc;
+  border-radius: 5px; padding: 1px 6px; margin-left: 4px;
+}
+.keys { text-align: center; font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+.empty {
+  margin-top: 18px; padding: 30px; text-align: center; color: #fff;
+  border: 6px solid transparent;
+  background-image: linear-gradient(var(--charcoal), var(--charcoal)), var(--gold-border);
+  background-origin: border-box; background-clip: padding-box, border-box;
+  border-radius: var(--radius);
+}
+.empty h2 { color: var(--gold); margin-top: 0; }
+
+/* ---------- Tips ---------- */
+.tips { margin-top: 44px; }
+.tips h2 { color: var(--gold); font-size: 26px; }
+.tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tip {
+  padding: 18px; color: #fff;
+  border: 5px solid transparent;
+  background-image: linear-gradient(var(--charcoal), var(--charcoal)), var(--gold-border);
+  background-origin: border-box; background-clip: padding-box, border-box;
+  border-radius: 14px;
+}
+.tip h3 { margin: 0 0 6px; color: #ffb000; font-size: 17px; }
+.tip p { margin: 0; font-size: 14.5px; }
+
+.site-footer { border-top: 6px solid var(--gold); text-align: center; padding: 16px 20px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .card-stage { grid-template-columns: 1fr; }
+  .nav-btn { display: none; }
+  .card, .card-inner { min-height: 420px; }
+  .card-face { padding: 42px 22px 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner { transition: none; }
+}
