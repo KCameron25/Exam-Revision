@@ -30,5 +30,14 @@ const AREAS = [
     type: "Multiple-choice quiz · 43 questions across 5 topics",
     exam: "Exam: Thu 14 Jan 2027",
     colour: "#3ddc97"
+  },
+  {
+    href: "dp6md002-locked-out-planner/",
+    code: "DP6MD002",
+    title: "Locked Out? Answer Planner",
+    subtitle: "Cyber Ethics and Law · plan exam answers against the clock",
+    type: "Planning trainer · 6 practice question parts",
+    exam: "Exam: Thu 14 Jan 2027",
+    colour: "#9d8cff"
   }
 ];

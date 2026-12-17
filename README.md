@@ -8,6 +8,7 @@ A hub of interactive exam revision resources. The home page (`index.html`) shows
 |---|---|---|
 | `dp6md002-locked-out/` | DP6MD002 Cyber Ethics and Law | *Locked Out?* exam case study flashcards (61 cards, 6 decks) |
 | `dp6md002-locked-out-quiz/` | DP6MD002 Cyber Ethics and Law | *Locked Out?* multiple-choice quiz (43 questions, 5 topics) |
+| `dp6md002-locked-out-planner/` | DP6MD002 Cyber Ethics and Law | *Locked Out?* answer-planning trainer (6 practice question parts, timed) |
 
 ## Add a new revision area
 

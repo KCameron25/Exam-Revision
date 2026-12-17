@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked Out? Answer Planning Trainer · DP6MD002</title>
+<meta name="description" content="Practise planning exam answers against the clock for the DP6MD002 Locked Out? case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/planner.css">
+</head>
+<body>
+
+<header class="site-header no-print">
+  <a class="home-link" href="../">&larr; All revision areas</a>
+  <div class="pill-banner"><span>DP6MD002 · ANSWER PLANNING</span></div>
+  <div class="header-row">
+    <div>
+      <h1>Plan it, then check it</h1>
+      <p class="subtitle">Practise planning exam answers against the clock</p>
+    </div>
+    <div class="exam-pill">Exam · Thu 14 Jan 2027</div>
+  </div>
+</header>
+
+<main>
+  <!-- CHOOSE -->
+  <section id="chooseScreen">
+    <div class="how">
+      <div class="how-step"><span class="num">1</span><div><strong>Pick a question</strong><br>Choose a practice question part.</div></div>
+      <div class="how-step"><span class="num">2</span><div><strong>Plan against the clock</strong><br>Use the four planning steps.</div></div>
+      <div class="how-step"><span class="num">3</span><div><strong>Check your plan</strong><br>Tick off what you covered.</div></div>
+      <div class="how-step"><span class="num">4</span><div><strong>Save or print</strong><br>Keep it for revision or feedback.</div></div>
+    </div>
+
+    <fieldset class="mode-picker">
+      <legend>Timer</legend>
+      <div class="mode-row" id="modeRow"></div>
+      <p class="mode-note" id="modeNote"></p>
+    </fieldset>
+
+    <h2>Choose a question</h2>
+    <div class="q-grid" id="qGrid"></div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="planScreen" hidden>
+    <div class="plan-top no-print">
+      <button class="btn ghost" id="backBtn" type="button">&larr; Choose another question</button>
+      <div class="timer" id="timer" aria-live="off">
+        <span class="timer-label">Time left</span>
+        <span class="timer-value" id="timerValue">--:--</span>
+        <button class="btn small" id="pauseBtn" type="button">Pause</button>
+      </div>
+    </div>
+
+    <div class="question-box" id="questionBox">
+      <span class="q-tag" id="qTag"></span>
+      <h2 class="q-text" id="qText"></h2>
+    </div>
+
+    <form id="planForm" class="plan-form" autocomplete="off">
+      <div class="step">
+        <label for="f1"><span class="num">1</span> Decode: what is the command word, and what exactly is the question asking?</label>
+        <textarea id="f1" rows="2" placeholder="e.g. Evaluate = weigh up both sides, then judge. Focus: should the company comply?"></textarea>
+      </div>
+      <div class="step">
+        <label for="f2"><span class="num">2</span> Count the marks: how many developed points, and how will you split your time?</label>
+        <textarea id="f2" rows="2" placeholder="e.g. 25 marks = about 5–6 developed points, about 25 minutes"></textarea>
+      </div>
+      <div class="step">
+        <label for="f3"><span class="num">3</span> Pick your evidence: which laws, frameworks, codes or examples, and how do they link to the case?</label>
+        <textarea id="f3" rows="4" placeholder="List the evidence for each point, and how it links to the case study"></textarea>
+      </div>
+      <div class="step">
+        <label for="f4"><span class="num">4</span> Plan your judgement: what is your conclusion, and what is your strongest reason?</label>
+        <textarea id="f4" rows="2" placeholder="Decide your conclusion now, so every paragraph builds towards it"></textarea>
+      </div>
+      <div class="step" id="answerStep" hidden>
+        <label for="f5"><span class="num">5</span> Write your answer</label>
+        <textarea id="f5" rows="12" placeholder="Write your full answer here"></textarea>
+      </div>
+      <div class="form-actions no-print">
+        <span class="saved" id="savedNote">Your plan saves automatically in this browser.</span>
+        <button class="btn primary" id="checkBtn" type="button">I'm done: check my plan</button>
+      </div>
+    </form>
+
+    <!-- CHECK -->
+    <section id="checkPanel" class="check-panel" hidden>
+      <h2>Check your plan</h2>
+      <p class="lead">Be honest: tick only what your plan actually covers.</p>
+      <div class="checklist" id="checklist"></div>
+
+      <div class="trap-box">
+        <h3>The trap</h3>
+        <p id="trapText"></p>
+        <label class="trap-tick"><input type="checkbox" id="trapAvoided"> My plan avoids this trap</label>
+      </div>
+
+      <div class="result" id="result" aria-live="polite"></div>
+
+      <div class="model">
+        <h3>A model structure</h3>
+        <ol id="modelPlan"></ol>
+      </div>
+
+      <div class="result-actions no-print">
+        <button class="btn primary" id="printBtn" type="button">Print or save as PDF</button>
+        <button class="btn ghost" id="downloadBtn" type="button">Download plan (.txt)</button>
+        <button class="btn ghost" id="clearBtn" type="button">Clear and try again</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer no-print">
+  <p>DP6MD002 Cyber Ethics and Law · Blackpool and The Fylde College · Your plans are saved in this browser only.</p>
+</footer>
+
+<div class="times-up" id="timesUp" hidden role="alertdialog" aria-labelledby="timesUpTitle">
+  <div class="times-up-box">
+    <h2 id="timesUpTitle">Time's up</h2>
+    <p>In the exam you'd move on now. Check your plan against what a strong answer includes.</p>
+    <div class="result-actions">
+      <button class="btn primary" id="timesUpCheck" type="button">Check my plan</button>
+      <button class="btn ghost" id="timesUpMore" type="button">Keep going (no timer)</button>
+    </div>
+  </div>
+</div>
+
+<script src="data/plans.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>
