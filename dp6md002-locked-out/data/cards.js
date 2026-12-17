@@ -129,7 +129,7 @@ const CARDS = [
 
   /* ---------------- EXAM TECHNIQUE ---------------- */
   { deck: "exam", front: "The exam: key facts",
-    back: "<strong>Tuesday 12 January 2027</strong>. 90 minutes, closed book, worth <strong>40%</strong> of the module." },
+    back: "<strong>Thursday 14 January 2027</strong>. 90 minutes, closed book, worth <strong>40%</strong> of the module." },
   { deck: "exam", front: "Plan before you write: the four steps",
     back: "<ol><li><strong>Decode</strong> the command word and focus</li><li><strong>Count the marks</strong></li><li><strong>Pick your evidence</strong></li><li><strong>Plan your judgement</strong></li></ol>" },
   { deck: "exam", front: "How much should you write for the marks?",

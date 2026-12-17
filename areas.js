@@ -19,7 +19,7 @@ const AREAS = [
     title: "Locked Out?",
     subtitle: "Cyber Ethics and Law · encryption, lawful access and the right to privacy",
     type: "Flashcards · 61 cards in 6 decks",
-    exam: "Exam: Tue 12 Jan 2027",
+    exam: "Exam: Thu 14 Jan 2027",
     colour: "#ff6b8b"
   }
 ];
