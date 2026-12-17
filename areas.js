@@ -16,10 +16,19 @@ const AREAS = [
   {
     href: "dp6md002-locked-out/",
     code: "DP6MD002",
-    title: "Locked Out?",
+    title: "Locked Out? Flashcards",
     subtitle: "Cyber Ethics and Law · encryption, lawful access and the right to privacy",
     type: "Flashcards · 61 cards in 6 decks",
     exam: "Exam: Thu 14 Jan 2027",
     colour: "#ff6b8b"
+  },
+  {
+    href: "dp6md002-locked-out-quiz/",
+    code: "DP6MD002",
+    title: "Locked Out? Quiz",
+    subtitle: "Cyber Ethics and Law · test yourself with instant feedback",
+    type: "Multiple-choice quiz · 43 questions across 5 topics",
+    exam: "Exam: Thu 14 Jan 2027",
+    colour: "#3ddc97"
   }
 ];

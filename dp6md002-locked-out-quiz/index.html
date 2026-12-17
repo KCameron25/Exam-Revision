@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked Out? Revision Quiz · DP6MD002</title>
+<meta name="description" content="Multiple-choice revision quiz for the DP6MD002 Cyber Ethics and Law exam case study: Locked Out?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="home-link" href="../">&larr; All revision areas</a>
+  <div class="pill-banner"><span>DP6MD002 · REVISION QUIZ</span></div>
+  <div class="header-row">
+    <div>
+      <h1>Locked Out?</h1>
+      <p class="subtitle">Test yourself on the exam case study</p>
+    </div>
+    <div class="exam-pill">Exam · Thu 14 Jan 2027</div>
+  </div>
+</header>
+
+<main>
+  <!-- START SCREEN -->
+  <section id="startScreen" class="panel">
+    <h2>Set up your quiz</h2>
+    <p class="lead">Pick the lenses you want to be tested on and how many questions to answer. Questions and answers are shuffled every time.</p>
+
+    <fieldset class="topic-picker">
+      <legend>Topics</legend>
+      <div class="topic-grid" id="topicGrid"></div>
+    </fieldset>
+
+    <fieldset class="length-picker">
+      <legend>Number of questions</legend>
+      <div class="length-row" id="lengthRow"></div>
+    </fieldset>
+
+    <div class="start-row">
+      <button class="btn primary" id="startBtn" type="button">Start quiz</button>
+      <p class="best" id="bestScore"></p>
+    </div>
+  </section>
+
+  <!-- QUESTION SCREEN -->
+  <section id="quizScreen" class="panel" hidden>
+    <div class="quiz-top">
+      <span class="q-count" id="qCount"></span>
+      <span class="q-score" id="qScore"></span>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div class="question-card" id="questionCard">
+      <span class="q-tag" id="qTag"></span>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="options" id="options" role="group" aria-label="Answer options"></div>
+      <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="btn ghost" id="quitBtn" type="button">End quiz</button>
+      <button class="btn primary" id="nextBtn" type="button" hidden>Next question &rarr;</button>
+    </div>
+    <p class="keys">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer · <kbd>Enter</kbd> next</p>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="resultScreen" class="panel" hidden>
+    <div class="result-hero">
+      <div class="score-ring" id="scoreRing"><span id="scorePct"></span></div>
+      <div>
+        <h2 id="resultTitle"></h2>
+        <p class="lead" id="resultText"></p>
+      </div>
+    </div>
+
+    <h3>By lens</h3>
+    <div class="breakdown" id="breakdown"></div>
+
+    <div class="result-actions">
+      <button class="btn primary" id="retryWrongBtn" type="button">Retry the ones I got wrong</button>
+      <button class="btn ghost" id="restartBtn" type="button">New quiz</button>
+    </div>
+
+    <h3>Review your answers</h3>
+    <div class="review" id="review"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>DP6MD002 Cyber Ethics and Law · Blackpool and The Fylde College · Your best score is saved in this browser only.</p>
+</footer>
+
+<script src="data/questions.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>
